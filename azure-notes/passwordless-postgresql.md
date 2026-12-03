@@ -136,6 +136,28 @@ No `spring.datasource.password` anywhere, and no Key Vault secret for the databa
 
 **Local development.** On-prem and laptop runs keep their own database (H2 or a local PostgreSQL) without the `azure` profile; passwordless is an Azure concern. To test against the Azure database from a laptop: `az login`, a firewall rule or the jumpbox, and `managed-identity-enabled=false`, so the credential chain falls back to your Azure CLI sign-in.
 
+## System-assigned identity instead?
+
+It works with almost the same app configuration, but for this POC the user-assigned identity stays the recommendation: one identity for both slots, all three hosting options, and a role that survives a recreated app.
+
+**What changes**
+
+- **Properties:** keep `spring.datasource.azure.credential.managed-identity-enabled=true` and drop the `client-id` line, so the token comes from the app's own identity.
+- **Terraform:** `identity { type = "SystemAssigned, UserAssigned" }` on the web app (the user-assigned one stays for Key Vault), and an Entra administrator with the web app's `principal_id` as `object_id` and the app's name as `principal_name`.
+- **Database username:** the app's name, not the user-assigned identity's name.
+
+**What it costs here**
+
+| Issue | Why | Effect on this POC |
+| --- | --- | --- |
+| Staging slot has its own identity | Each slot gets its own system-assigned identity, and managed identities do not swap with the slot | Two roles (production, staging) and the username as a slot setting that stays with its slot; with user-assigned, both slots share one identity and one role |
+| Not on AKS (Option 3) | Pods get identities through workload identity, which needs a user-assigned identity | App Service on system-assigned, AKS on user-assigned: two setups |
+| Tied to the app's lifetime | A recreated app gets a new identity and object ID; roles are matched by object ID | The old role stops working; harmless with the nightly destroy (the database goes too), a problem where the database outlives the app |
+
+**Test this first if you try it:** the app already has `AZURE_CLIENT_ID` set for Key Vault, and the Azure identity library reads that variable, so the database connection may silently use the user-assigned identity. Check which role signed in with `select current_user;` from the app's connection.
+
+**When system-assigned fits better:** one app, no deployment slots, App Service or Container Apps only, and a database that lives exactly as long as the app. Then there is no separate identity to create, and Azure removes it with the app.
+
 ## Pitfalls and troubleshooting
 
 Most failures come from a mismatch between the identity, its database role and the username the app sends.
