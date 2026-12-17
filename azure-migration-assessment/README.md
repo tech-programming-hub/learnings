@@ -1,0 +1,47 @@
+# Azure migration assessment
+
+This folder holds migration assessment sheets for Java services moving from Kubernetes to Azure.
+
+## Target platform
+
+| Today | Azure |
+|---|---|
+| Kubernetes | Azure Kubernetes Service (AKS) |
+| Kafka / Axual | Azure Event Hubs |
+| Secrets | Azure Key Vault |
+
+> **Confidential:** these sheets contain client service names, hostnames and configuration keys. Keep this repository private. Secret values are never written into the sheets.
+
+## Layout
+
+| Path | What it holds |
+|---|---|
+| `TODO.md` | What to fill in on the team's SharePoint sheets, and the next services |
+| `sheets/` | One workbook per service |
+| `sharepoint-updates/` | Rows ready to paste into BSP_API's_List, Downstream and Remediation |
+| `tool/` | `migration-assessor`, a JDK-only Java tool that fills the template automatically from source code (see `tool/README.md`) |
+
+## What each workbook contains
+
+- **The template's original tabs:** Description, Technologies, Details, Up and DownStream, Remediation.
+- **Added tabs:**
+  - Runtime & AKS
+  - Azure Mapping
+  - Open Questions
+
+## Services assessed
+
+| Service | Method | Status |
+|---|---|---|
+| bspr-migrate-sync-mk1-dpa2 | Manual (screenshots of code/config) | Done; open questions pending |
+| bspr-ordermanagement-notificatie | Manual (screenshots of code/config) | Done; open questions pending |
+| bspr-smsbeheer | Manual (screenshots of code/config) | Done; open questions pending |
+| bspr-voicebeheer | Manual (screenshots of code/config) | Done; open questions pending |
+| bspr-current-account-closure | Manual (screenshots of code/config) | Done |
+| bspr-eb-beheer | Manual (screenshots of code/config) | Done; Oracle hosting decision pending |
+| bspr-flanderijn | Manual (screenshots of code/config) | Done; secrets in application-local.yml to rotate |
+
+## Adding a service
+
+1. Put the new workbook at `sheets/<service-name>.xlsx`.
+2. Add a row for it to the table above.

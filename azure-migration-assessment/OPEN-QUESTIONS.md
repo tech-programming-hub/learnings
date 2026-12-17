@@ -1,0 +1,49 @@
+# Open questions (to take up later)
+
+Last updated: 17-dec-2026. Tick each question off when it is answered, and update the matching workbook.
+
+## For the lead (all services)
+
+- [ ] What do the **Move Group** and **Gen AI** columns in BSP_API's_List mean, and what goes in them?
+- [ ] Convention for the **Microservice** column for external systems (KPN, CM, Pega, Flanderijn, databases): the YAML key, the real system name, or empty?
+
+## Cross-cutting (platform / architecture)
+
+- [ ] **Event Hubs authentication:** what replaces the Axual mTLS keystores? Workload Identity (OAuth) or a connection string?
+- [ ] **Network from AKS:** is there a private route (ExpressRoute or VPN) to apigw (`apigw.*.bank.local:9443`) and EGW (`egw.*.bank.local`)? KPN, CM, Flanderijn and Pega are all reached through these.
+- [ ] **Inbound callbacks:** who sets up the public ingress for callbacks (KPN, CM, Flanderijn), and who tells the external party the new URL?
+
+## bspr-migrate-sync-mk1-dpa2 (174)
+
+- [ ] Is this a one-time MK1 → DPA2 migration tool, or does it stay?
+- [ ] Which of the 14 cron jobs are enabled in each environment?
+- [ ] Which database engine does MK1 use (MySQL?), and where does it run?
+- [ ] Is the storage real AWS S3, or something S3-compatible?
+- [ ] Does `${DPA_API_*_URL}` include `/api`, or is it added through basePath? Check `application.yaml`.
+- [ ] What is the exact key path of `tokens-allowed-maintain-*`? Search for "tokens-allowed".
+
+## bspr-ordermanagement-notificatie (175)
+
+- [ ] Producer of the `boekingsuitslag` topic: does it move to Event Hubs at the same time?
+- [ ] `bspc-pushnotificatiebeheer` is hosted on AWS: where will it be after the migration?
+
+## bspr-smsbeheer (178) and bspr-voicebeheer (181)
+
+- [ ] Who calls `apir-smsbeheer` and `apir-voicebeheer`? Filter Downstream.xlsx column F on `smsbeheer` / `voicebeheer`.
+- [ ] voicebeheer: get the ONT host and port values from `application-local.yaml`, the same way as for smsbeheer (via apigw?).
+- [ ] Database: does BSP_SMSBEHEER / BSP_VOICEBEHEER move to Azure SQL, or stay on-prem SQL Server?
+
+## bspr-current-account-closure (182)
+
+- [ ] Can AKS reach WebSAS (on-prem)? Which firewall or route is needed?
+
+## bspr-eb-beheer (184)
+
+- [ ] **Oracle EBDB:** keep it on-prem (via ExpressRoute), or move it to Oracle Database@Azure? (architect / lead)
+- [ ] What is the real EBDB host and port? Local config points to a local container. (DBA)
+- [ ] Axual runs on AWS today: when do the producers of the 8 topics move to Event Hubs? (platform team)
+
+## bspr-flanderijn (185)
+
+- [ ] How do Pega Cloud and Flanderijn reach this service today (which inbound gateway)? Both Up rows are marked "confirm".
+- [ ] **Security:** `application-local.yml` lines 8-9, 25, 29, 34 and 36 contain real-looking secrets committed to Git. They need to be rotated and removed. Report this to the lead / security.
