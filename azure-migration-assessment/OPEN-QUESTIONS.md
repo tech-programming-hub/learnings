@@ -62,3 +62,10 @@ Last updated: 18-dec-2026. Tick each question off when it is answered, and updat
 - [ ] Who calls `apic-zakelijk-financieringbeheer`? Filter Downstream.xlsx.
 - [ ] What is Quantum, and where does it run: on-prem, SaaS, or behind a gateway? There is no `application-local.yaml`, so no hosts are known.
 - [ ] Does `application-docker.yaml` continue after line 38? Only lines 1-38 were seen.
+
+## bspx-mijn-klant-toegang-derden-beheer
+
+- [ ] Who calls `apix-mijn-klant-toegang-derden-beheer`? Is it the MijnOmgeving frontend or a BFF?
+- [ ] `bsp-betaalinitiatie-bulk` is configured but has no client in the pom, and it is called directly on bsp-cluster6 rather than via EGW. Which adapter uses it (NotificationAdapter?), and does it stay direct after the move to AKS?
+- [ ] `spring-boot-devtools` is on the runtime scope (pom lines 267-271). Remove it from the production image.
+- [ ] **Security:** `application-local.yaml` contains a real-looking client-secret (line 16) and 6 X-Api-Keys (lines 47-69). They need to be rotated and removed.
