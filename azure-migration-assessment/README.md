@@ -40,6 +40,7 @@ This folder holds migration assessment sheets for Java services moving from Kube
 | bspr-current-account-closure | Manual (screenshots of code/config) | Done |
 | bspr-eb-beheer | Manual (screenshots of code/config) | Done; Oracle hosting decision pending |
 | bspr-flanderijn | Manual (screenshots of code/config) | Done; secrets in application-local.yml to rotate |
+| bspr-ordermanagement-externe-betalingen-wl | Manual (screenshots of code/config) | Done; callers + DB host to confirm |
 
 ## Adding a service
 

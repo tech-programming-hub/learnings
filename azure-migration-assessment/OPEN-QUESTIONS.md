@@ -1,6 +1,6 @@
 # Open questions (to take up later)
 
-Last updated: 17-dec-2026. Tick each question off when it is answered, and update the matching workbook.
+Last updated: 18-dec-2026. Tick each question off when it is answered, and update the matching workbook.
 
 ## For the lead (all services)
 
@@ -47,3 +47,12 @@ Last updated: 17-dec-2026. Tick each question off when it is answered, and updat
 
 - [ ] How do Pega Cloud and Flanderijn reach this service today (which inbound gateway)? Both Up rows are marked "confirm".
 - [ ] **Security:** `application-local.yml` lines 8-9, 25, 29, 34 and 36 contain real-looking secrets committed to Git. They need to be rotated and removed. Report this to the lead / security.
+
+## bspr-ordermanagement-externe-betalingen-wl
+
+- [ ] Who calls `apir-ordermanagement-externe-betalingen-wl`, and who calls the BackofficeMsm operations? Filter Downstream.xlsx.
+- [ ] Where do the datasource URL, username and password come from in production? They are not in `application-docker.yaml`; probably `SPRING_DATASOURCE_*` environment variables.
+- [ ] What is the SQL Server host and database name in production? Locally it is `ordermgt_ext_betalingen_wl_o`.
+- [ ] Does the existing `bspr-ordermanagement-externe-betalingen-wl.xlsx` in the repo root already contain template data?
+- [ ] Test dependencies use milestone versions (`4.1.0-M1`, pom lines 177 and 183). Tell the team.
+- [ ] **Security:** `application-local.yml` line 14 contains a real-looking client-secret. It needs to be rotated and removed.
