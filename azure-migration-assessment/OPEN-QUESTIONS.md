@@ -56,3 +56,9 @@ Last updated: 18-dec-2026. Tick each question off when it is answered, and updat
 - [ ] Does the existing `bspr-ordermanagement-externe-betalingen-wl.xlsx` in the repo root already contain template data?
 - [ ] Test dependencies use milestone versions (`4.1.0-M1`, pom lines 177 and 183). Tell the team.
 - [ ] **Security:** `application-local.yml` line 14 contains a real-looking client-secret. It needs to be rotated and removed.
+
+## bspc-zakelijk-financieringbeheer
+
+- [ ] Who calls `apic-zakelijk-financieringbeheer`? Filter Downstream.xlsx.
+- [ ] What is Quantum, and where does it run: on-prem, SaaS, or behind a gateway? There is no `application-local.yaml`, so no hosts are known.
+- [ ] Does `application-docker.yaml` continue after line 38? Only lines 1-38 were seen.

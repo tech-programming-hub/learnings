@@ -37,6 +37,7 @@ All unanswered questions are collected in **[OPEN-QUESTIONS.md](OPEN-QUESTIONS.m
 | 184 | bspr-eb-beheer | 18-dec-26 | Done |
 | 185 | bspr-flanderijn | 18-dec-26 | Done |
 | ? | bspr-ordermanagement-externe-betalingen-wl | - | Done (fill S.No from BSP_API's_List) |
+| ? | bspc-zakelijk-financieringbeheer | - | Done (fill S.No from BSP_API's_List) |
 
 ### What to send Claude for each service
 
