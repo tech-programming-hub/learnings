@@ -18,6 +18,7 @@ Ask 12 to 15 questions in total: 2 or 3 per section, with the most time on scena
 | 20–28 min | Boards, Repos, Artifacts, Test Plans | 2–3 | End-to-end integration |
 | 28–33 min | Security and compliance | 2 | Service connections, secrets, approvals |
 | 33–38 min | IaC, scripting, other CI tools | 2 | Terraform state, ARM/Bicep, Jenkins/GitHub/GitLab |
+| (optional) | Tough bank: Azure, Java/Spring Boot, Kafka | 2–3 | Real Azure developer depth; take time from Boards or IaC |
 | 38–50 min | Scenarios | 2–3 | Support and operations thinking, leadership |
 | 50–55 min | Candidate questions and close | — | Communication |
 
@@ -37,11 +38,11 @@ flowchart LR
 
 Copy this table per interview round. Rating per area: **Good / Average / Not good**. Verdict: **Select / Hold / Reject**.
 
-| Candidate | Warm-up | Pipelines and agents | Boards, Repos, Artifacts | Security | IaC and CI tools | Scenarios | Verdict | Feedback notes |
-|---|---|---|---|---|---|---|---|---|
-| Candidate 1 | | | | | | | | |
-| Candidate 2 | | | | | | | | |
-| Candidate 3 | | | | | | | | |
+| Candidate | Warm-up | Pipelines and agents | Boards, Repos, Artifacts | Security | IaC and CI tools | Azure, Java, Kafka | Scenarios | Verdict | Feedback notes |
+|---|---|---|---|---|---|---|---|---|---|
+| Candidate 1 | | | | | | | | | |
+| Candidate 2 | | | | | | | | | |
+| Candidate 3 | | | | | | | | | |
 
 ---
 
@@ -157,6 +158,82 @@ flowchart LR
     - Jenkins: Jenkinsfile, self-managed server and plugins, more maintenance. GitHub Actions: workflows in `.github/workflows`, marketplace actions, runners. GitLab CI: `.gitlab-ci.yml`, stages and runners. Same ideas: pipeline as code, agents/runners, secrets, environments.
 7. **(T) A team is moving 50 Jenkins jobs to Azure Pipelines. How do you plan it?**
     - Inventory jobs, plugins and credentials; group by pattern; build shared YAML templates first; migrate low-risk jobs, run both in parallel for a while, then switch off Jenkins jobs. Move credentials to Key Vault and service connections.
+
+## 5b. Tough bank: Azure, Java/Spring Boot, Kafka, microservices (optional, 8–10 min)
+
+The JD asks for 5+ years as an Azure developer, so use this bank to test real development depth. Take the time from Boards or IaC when the candidate is strong there. All questions are **(T)**.
+
+### Azure
+
+1. **App Service, Container Apps, AKS or Functions: for a 15-service Spring Boot system, which do you pick and why?**
+    - App Service: simplest for a few web apps, slots built in. Container Apps: managed containers with KEDA scaling and Dapr, no cluster to run. AKS: full Kubernetes control, needed for complex networking, service mesh or many teams. Functions: event-driven, short work.
+    - Strong answer weighs team skill and ops cost, not just features.
+2. **Explain how an App Service slot swap works. What can go wrong?**
+    - Settings from the target slot are applied to the source, instances warm up, then routing switches. Rollback = swap back.
+    - Pitfalls: settings not marked as "deployment slot setting" move with the swap (prod pointing at a test DB), no warm-up path configured, DB schema change that the old version can't read.
+3. **How does a Spring Boot app on Azure reach Key Vault and Azure SQL or PostgreSQL without any password?**
+    - Managed identity (system- or user-assigned) on the app, RBAC role on Key Vault, Entra ID user for the identity in the database. Spring Cloud Azure starters with `DefaultAzureCredential` and passwordless JDBC.
+4. **You added a private endpoint to a storage account and the app now gets timeouts or 403. Why?**
+    - DNS still resolves to the public IP: private DNS zone (`privatelink.blob.core.windows.net`) missing or not linked to the VNet; app not VNet-integrated; public access disabled before the private path worked.
+5. **Service Bus vs Event Hubs vs Event Grid: when do you use each?**
+    - Service Bus: business messages, queues/topics, sessions for ordering, dead-letter, transactions. Event Hubs: high-volume streams and telemetry, partitions, Kafka endpoint. Event Grid: reactive notifications ("blob created"), push delivery.
+6. **p95 latency of one API doubled after a release. How do you find the cause with Azure Monitor?**
+    - Application Insights end-to-end transaction view and dependency map; KQL on `requests` and `dependencies` grouped by operation and version; compare before and after; check slow SQL, a new outbound call, or thread/connection pool saturation.
+7. **AKS pods are stuck in Pending after a deploy. What do you check?**
+    - `kubectl describe pod`: insufficient CPU/memory requests, node pool at max, cluster autoscaler blocked, taints/node selectors, PVC not bound in the right zone, quota on the subscription.
+
+### Java and Spring Boot
+
+1. **How does Spring Boot auto-configuration work, and how do you find out why a bean was or wasn't created?**
+    - `@SpringBootApplication` enables auto-configuration; Boot 3 loads classes listed in `META-INF/spring/...AutoConfiguration.imports`, each guarded by `@Conditional...` annotations (on class, on missing bean, on property).
+    - Debug with `--debug` (conditions report) or the `/actuator/conditions` endpoint.
+2. **Give three cases where `@Transactional` silently does not work.**
+    - Self-invocation (calling the method from the same class bypasses the proxy); method not public (in older versions) or class final; checked exceptions don't roll back unless `rollbackFor` is set; exception caught inside the method.
+3. **A JPA endpoint makes 201 SQL queries for 200 orders. What is happening and how do you fix it?**
+    - N+1 problem from lazy associations. Fix with fetch join, `@EntityGraph`, batch fetching, or a DTO projection. Also turn off `spring.jpa.open-in-view` so lazy loading in the view layer doesn't hide it.
+4. **Under load, requests hang and logs show `Connection is not available, request timed out`. What do you do?**
+    - HikariCP pool exhausted: long transactions, connection leaks (`leakDetectionThreshold`), slow queries, or the pool smaller than the thread count. Fix the cause before increasing pool size; the DB has a connection limit too.
+5. **Boot 3 with Java 21 virtual threads: what do you gain and what can bite you?**
+    - `spring.threads.virtual.enabled=true` lets blocking I/O scale without big thread pools.
+    - Risks: pinning when blocking inside `synchronized` (on Java 21 to 23), ThreadLocal-heavy code, and the DB pool becoming the new limit.
+6. **Pods of a Spring Boot app restart in a loop on AKS right after deploy, but the app works locally.**
+    - Liveness probe hits before startup finishes (needs a startup probe or longer delay), liveness checking the DB so a DB blip kills all pods, memory limit lower than the JVM's heap. Use separate actuator liveness and readiness groups and `server.shutdown=graceful`.
+7. **Production JVM's memory keeps growing until OOMKilled. How do you investigate?**
+    - Check whether it's heap or native: heap dump (`jcmd <pid> GC.heap_dump`) and Eclipse MAT for leaks; GC logs; Native Memory Tracking for off-heap; container limit vs `-XX:MaxRAMPercentage`.
+
+### Kafka
+
+1. **Can Kafka give exactly-once processing? Explain how and its limits.**
+    - Idempotent producer (default on since Kafka 3.0) stops duplicates from retries; transactions plus consumers with `isolation.level=read_committed` give exactly-once for read-process-write inside Kafka.
+    - Writes to an external DB are not covered: you need an idempotent consumer (dedupe key) or the outbox pattern.
+2. **How do you guarantee ordering, and what can break it?**
+    - Ordering holds only within a partition, so use a good key (for example, orderId). Breaks if you add partitions (key moves), use retries without idempotence, or process in parallel inside the consumer.
+3. **Consumer lag keeps growing on one topic. Walk me through it.**
+    - Check per-partition lag: one hot partition (bad key) or all? Slow processing per record, frequent rebalances from exceeding `max.poll.interval.ms`, fewer partitions than consumers (extra consumers sit idle). Fix with batching, scaling up to the partition count, tuning `max.poll.records`.
+4. **One bad message keeps failing and blocks the partition. What's your design?**
+    - Bounded retries, then dead-letter topic. In Spring Kafka: `DefaultErrorHandler` with `DeadLetterPublishingRecoverer`, or non-blocking retry topics (`@RetryableTopic`). Alert on DLT and have a replay tool.
+5. **What producer and topic settings stop data loss when a broker dies?**
+    - Replication factor 3, `min.insync.replicas=2`, `acks=all`, unclean leader election off. Trade-off: writes fail if two replicas are down.
+6. **Moving from self-hosted Kafka to Azure Event Hubs with the Kafka endpoint: what do you check?**
+    - Feature support per tier (for example, compaction and transactions are not available in every tier), partition and throughput limits, no broker-level config access, auth via SAS or Entra ID instead of SASL/SCRAM, client config changes (bootstrap on port 9093).
+
+### Microservices design
+
+1. **A service saves an order and must publish an event. How do you avoid the order being saved without the event, or the reverse?**
+    - Outbox pattern: write the order and an outbox row in one DB transaction; a relay (poller or Debezium CDC) publishes to Kafka. Consumers stay idempotent.
+
+```mermaid
+flowchart LR
+    S["Order service"] -->|one DB transaction| DB[("orders +<br/>outbox table")]
+    DB --> R["Relay<br/>poller / Debezium"]
+    R --> K["Kafka topic"]
+    K --> C["Consumers<br/>idempotent"]
+```
+
+2. **Payment succeeded but inventory reservation failed in another service. How do you keep data consistent without a distributed transaction?**
+    - Saga: choreography (events) or orchestration (a coordinator), with compensating actions such as refund. Each step idempotent, timeouts handled.
+3. **One downstream service is slow and takes your whole service down. How do you protect it?**
+    - Timeouts on every call, circuit breaker and bulkhead (Resilience4j), retries only with backoff and only for idempotent calls, fallback response, and alerts on breaker state.
 
 ## 6. Scenario-based questions (38–50 min)
 
