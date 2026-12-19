@@ -9,7 +9,7 @@
 | # | Folder | Role type | Focus | Files |
 |---|---|---|---|---|
 | 01 | [`01-ai-engineering-leader/`](01-ai-engineering-leader/README.md) | AI/ML Engineering Leader (Head / Sr. Manager / Principal) | GenAI + Agentic AI delivery, AI platform & LLMOps on Azure/AWS, Responsible AI, team leadership, SLOs & exec comms | 8 |
-| 03 | [`03-azure-devops-tech-lead-support-ops/`](03-azure-devops-tech-lead-support-ops/README.md) | Technical Lead (Support & Operations), Azure DevOps — **interviewer kit** (HCLTech) | 50-min plan, candidate scorecard, Pipelines/agents, Boards/Repos/Artifacts/Test Plans, security, Terraform/ARM, Jenkins/GitHub/GitLab, scenarios | 10 |
+| 03 | [`03-azure-devops-tech-lead-support-ops/`](03-azure-devops-tech-lead-support-ops/README.md) | Technical Lead (Support & Operations), Azure DevOps — **interviewer kit** (HCLTech) | 50-min plan, candidate scorecard, Pipelines/agents, Boards/Repos/Artifacts/Test Plans, security, Terraform/ARM, Jenkins/GitHub/GitLab, tough Azure + Spring Boot + Kafka bank, scenarios; detailed answers | 10 |
 
 ## How every pack is laid out
 
