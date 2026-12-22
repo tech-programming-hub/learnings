@@ -36,6 +36,8 @@ Last updated: 18-dec-2026. Tick each question off when it is answered, and updat
 ## bspr-current-account-closure (182)
 
 - [ ] Can AKS reach WebSAS (on-prem)? Which firewall or route is needed?
+- [ ] (Pilot) Where are the deploy manifests/Helm values and the production WebSAS keystore (JKS) stored today? Who provides AKS, ACR and Key Vault?
+- [ ] A T1 client keystore (`src/test/resources/ca-closure-websas.verz-ota.local.jks`) is committed to Git. Check whether it contains a private key.
 
 ## bspr-eb-beheer (184)
 
