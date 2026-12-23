@@ -45,6 +45,7 @@ This folder holds migration assessment sheets for Java services moving from Kube
 | bspx-mijn-klant-toegang-derden-beheer | Manual (screenshots of code/config) | Done; secrets in application-local.yaml to rotate |
 | bspx-betaalbatches | Manual (screenshots of code/config) | Done; 15MB ingress limit; secrets in application-local.yml to rotate |
 | bspx-pega-cs-referencedata | Manual (screenshots of code/config) | Done; SQL Server to Azure SQL; file logging to stdout |
+| bspx-mijn-incassobatches | Manual (screenshots of code/config) | Done; config only; client-secret in application-local.yml to rotate |
 
 ## Adding a service
 

@@ -85,3 +85,10 @@ Last updated: 18-dec-2026. Tick each question off when it is answered, and updat
 - [ ] Logging writes to files (`file-appender.xml`, `logstash-appender.xml` -> `${LOG_FILE}`). On AKS: switch to stdout or mount a volume?
 - [ ] How does Pega CS reach this API today: via API management `apim.np7.aws.local`? Will that move to Azure API Management?
 - [ ] **Security:** `application-local.yaml` line 22 contains the TST DB password. It needs to be rotated and removed.
+
+## bspx-mijn-incassobatches
+
+- [ ] Who calls `apix-incassobatches`? Is it the business banking frontend?
+- [ ] `apic-betaalinitiatie-incasso` is version 0.0.41 (pre-1.0). Is that API stable enough to move with?
+- [ ] Do direct-debit files get uploaded (`PostIncassobestand`)? If so, check the ingress body size limit, as for betaalbatches (15MB).
+- [ ] **Security:** `application-local.yml` line 10 contains a real client-secret. It needs to be rotated and removed.
