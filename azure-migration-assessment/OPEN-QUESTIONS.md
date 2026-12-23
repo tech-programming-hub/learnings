@@ -99,3 +99,14 @@ Last updated: 18-dec-2026. Tick each question off when it is answered, and updat
 - [ ] Capabilities are called through BSPGW (`bspgw.*.bank.local`), not EGW. Is BSPGW reachable from AKS?
 - [ ] Cleanup: the README is still the BSP template text, `application-local.yaml` uses client-id `bspx-pega-cs-contactbeeld` (copied from another service), and the pom execution id is `2`.
 - [ ] **Security:** `application-local.yaml` line 13 contains a real X-Api-Key, and line 32 a client-secret. Both need to be rotated and removed.
+
+## 15 POC bspc-bestedingbeheer
+1. It runs on Linux VMs under systemd via XL Deploy (bsp-cluster6.verz.local), not Kubernetes. Is the Dockerfile / docker profile deployed anywhere today (OpenShift, a test cluster)? Which CD tool will deploy to AKS: Helm/GitOps or XL Deploy with an AKS target?
+2. Redis: re-run the search `RedisTemplate|@Cacheable|CacheManager` with the regex toggle ON (the earlier search had a typo and regex off). Expected: no hits, so Redis is used for ShedLock only.
+3. OAuth client (clientId bestedingbeheer, bspAuth) has no REST client in the code. Search `RestClient|WebClient|RestTemplate|OAuth2AuthorizedClient`: is it used or a leftover?
+4. Who calls apic-bestedingbeheer (audience urn:asnbank:internet)? Which gateway route is used today?
+5. JWT issuer-uri/jwk-set-uri are hard-coded to TST in every environment (application.yaml 46-47). What are the ACC/PROD values?
+6. The OTAP profile overrides only the main scheduler; the daily-debited job runs with defaults (enabled, every minute). The docker profile drives both jobs from the same SPENDING_SCHEDULER_* vars. Intended?
+7. OTAP Redis has no username/password/TLS; the docker profile has them. What is the on-prem Redis setup?
+8. Committed secrets in application-t1.yaml (DB password, client-secret, truststore password): rotate them.
+9. Liquibase BEBA-2924 changesets (2026) have no generated update/rollback scripts in scripts/generated.
