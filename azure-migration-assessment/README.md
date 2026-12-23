@@ -52,3 +52,6 @@ This folder holds migration assessment sheets for Java services moving from Kube
 
 1. Put the new workbook at `sheets/<service-name>.xlsx`.
 2. Add a row for it to the table above.
+
+
+Files in `sheets/` and `sharepoint-updates/` are prefixed with the service number (01-14), matching the numbering of the IntelliJ projects.
