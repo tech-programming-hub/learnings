@@ -110,3 +110,14 @@ Last updated: 18-dec-2026. Tick each question off when it is answered, and updat
 7. OTAP Redis has no username/password/TLS; the docker profile has them. What is the on-prem Redis setup?
 8. Committed secrets in application-t1.yaml (DB password, client-secret, truststore password): rotate them.
 9. Liquibase BEBA-2924 changesets (2026) have no generated update/rollback scripts in scripts/generated.
+
+## 16 POC bspc-transaction-authorization
+1. URGENT: application-local.yaml lines 26-27 and 30-31 contain a real AWS IAM access key and secret (S3 + KMS). Deactivate and rotate it in AWS IAM, and report to security.
+2. Signature format: AWS KMS ECDSA returns ASN.1 DER; Azure Key Vault ES256 returns raw R||S. Who verifies these signatures (auditors, other services)? Convert to DER to stay compatible?
+3. Key ceremony: new Key Vault keys mean new public keys. How are they distributed? Keep the old AWS public keys to verify historic signatures?
+4. Historic securelog objects in S3 (txa-s3-<env>): migrate to Blob (AzCopy) or keep S3 read-only for the retention period? Does the bucket use Object Lock? If so, use a Blob immutability policy.
+5. key-version config (REG_SIGN_KEY_VERSION, SECURELOG_SIGN_KEY_VERSION) is not used by KmsUtil. Is it used in AuthorizationEventSigningService or the output?
+6. Azure region for data residency (today eu-central-1 Frankfurt)?
+7. Who calls the API and sends JWS-signed payloads (senders like 'test-adapter')? Which gateway route?
+8. Only liquibase-local/tst properties are in the repo. Where are the ACC/PROD Liquibase settings?
+9. shedlock-spring 5.15.0 vs shedlock-provider-jdbc-template 6.3.0: version mismatch.
