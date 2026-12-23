@@ -78,3 +78,10 @@ Last updated: 18-dec-2026. Tick each question off when it is answered, and updat
 - [ ] **Ingress limit:** on AKS, the ingress / Application Gateway must accept 15MB request bodies (pain.001 uploads, `max-http-form-post-size`). Who owns the ingress config?
 - [ ] The docker profile has only a truststore. Locally a JKS client keystore is used. Is mTLS needed in production?
 - [ ] **Security:** `application-local.yml` contains a real X-Api-Key (line 21) and a client-secret (line 35), even though Gitleaks is configured. Rotate them and check `.gitleaksignore`.
+
+## bspx-pega-cs-referencedata
+
+- [ ] Database `snssfa` (kisdb): who owns the schema and data (no Liquibase in this repo), and do other services use the same DB? That decides when it can move to Azure SQL.
+- [ ] Logging writes to files (`file-appender.xml`, `logstash-appender.xml` -> `${LOG_FILE}`). On AKS: switch to stdout or mount a volume?
+- [ ] How does Pega CS reach this API today: via API management `apim.np7.aws.local`? Will that move to Azure API Management?
+- [ ] **Security:** `application-local.yaml` line 22 contains the TST DB password. It needs to be rotated and removed.
