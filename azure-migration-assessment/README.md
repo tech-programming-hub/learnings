@@ -43,6 +43,7 @@ This folder holds migration assessment sheets for Java services moving from Kube
 | bspr-ordermanagement-externe-betalingen-wl | Manual (screenshots of code/config) | Done; callers + DB host to confirm |
 | bspc-zakelijk-financieringbeheer | Manual (screenshots of code/config) | Done; callers + Quantum location to confirm |
 | bspx-mijn-klant-toegang-derden-beheer | Manual (screenshots of code/config) | Done; secrets in application-local.yaml to rotate |
+| bspx-betaalbatches | Manual (screenshots of code/config) | Done; 15MB ingress limit; secrets in application-local.yml to rotate |
 
 ## Adding a service
 

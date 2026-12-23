@@ -71,3 +71,10 @@ Last updated: 18-dec-2026. Tick each question off when it is answered, and updat
 - [ ] `bsp-betaalinitiatie-bulk` is configured but has no client in the pom, and it is called directly on bsp-cluster6 rather than via EGW. Which adapter uses it (NotificationAdapter?), and does it stay direct after the move to AKS?
 - [ ] `spring-boot-devtools` is on the runtime scope (pom lines 267-271). Remove it from the production image.
 - [ ] **Security:** `application-local.yaml` contains a real-looking client-secret (line 16) and 6 X-Api-Keys (lines 47-69). They need to be rotated and removed.
+
+## bspx-betaalbatches
+
+- [ ] Who calls `apix-betaalbatches`? Is it the business banking frontend or a BFF?
+- [ ] **Ingress limit:** on AKS, the ingress / Application Gateway must accept 15MB request bodies (pain.001 uploads, `max-http-form-post-size`). Who owns the ingress config?
+- [ ] The docker profile has only a truststore. Locally a JKS client keystore is used. Is mTLS needed in production?
+- [ ] **Security:** `application-local.yml` contains a real X-Api-Key (line 21) and a client-secret (line 35), even though Gitleaks is configured. Rotate them and check `.gitleaksignore`.
