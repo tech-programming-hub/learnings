@@ -92,3 +92,10 @@ Last updated: 18-dec-2026. Tick each question off when it is answered, and updat
 - [ ] `apic-betaalinitiatie-incasso` is version 0.0.41 (pre-1.0). Is that API stable enough to move with?
 - [ ] Do direct-debit files get uploaded (`PostIncassobestand`)? If so, check the ingress body size limit, as for betaalbatches (15MB).
 - [ ] **Security:** `application-local.yml` line 10 contains a real client-secret. It needs to be rotated and removed.
+
+## bspx-pega-cs-payment-initiation
+
+- [ ] `PPI_KEYSTORE` is a WebSAS client certificate. What format is it (JKS or PKCS12)? Where is it stored today?
+- [ ] Capabilities are called through BSPGW (`bspgw.*.bank.local`), not EGW. Is BSPGW reachable from AKS?
+- [ ] Cleanup: the README is still the BSP template text, `application-local.yaml` uses client-id `bspx-pega-cs-contactbeeld` (copied from another service), and the pom execution id is `2`.
+- [ ] **Security:** `application-local.yaml` line 13 contains a real X-Api-Key, and line 32 a client-secret. Both need to be rotated and removed.

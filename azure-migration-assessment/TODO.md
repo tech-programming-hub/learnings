@@ -42,6 +42,7 @@ All unanswered questions are collected in **[OPEN-QUESTIONS.md](OPEN-QUESTIONS.m
 | ? | bspx-betaalbatches | - | Done (fill S.No from BSP_API's_List) |
 | ? | bspx-pega-cs-referencedata | - | Done (fill S.No from BSP_API's_List) |
 | ? | bspx-mijn-incassobatches | - | Done (fill S.No from BSP_API's_List) |
+| ? | bspx-pega-cs-payment-initiation | - | Done (fill S.No from BSP_API's_List) |
 
 ### What to send Claude for each service
 
